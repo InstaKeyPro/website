@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsLink } from "@/components/analytics/consent-banner";
 import Image from "next/image";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { SITE, NAV_LINKS, SERVICE_AREAS } from "@/lib/constants";
@@ -141,6 +142,7 @@ export function Footer() {
             <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
+            <CookieSettingsLink className="hover:text-white transition-colors" />
             <Link href="/terms" className="hover:text-white transition-colors">
               Terms of Service
             </Link>

@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Phone, Bot } from "lucide-react";
 import { SITE, SERVICE_NAMES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { trackLead } from "@/lib/analytics";
 import {
   AddressAutocomplete,
   type AddressAutocompleteHandle,
@@ -167,6 +168,13 @@ export function Chatbot() {
       const json = await res.json();
 
       if (res.ok) {
+        trackLead({
+          lead_source: "chatbot",
+          service_type: chatData.service_type,
+          has_email: false,
+          address_verified: !!chatData.place_id,
+          form_location: "chatbot",
+        });
         botReply(
           `✅ Request confirmed! We'll call you at ${chatData.phone} shortly.\n\nFor immediate help, call us:`,
           "submitted",
@@ -224,6 +232,7 @@ export function Chatbot() {
 
       <div
         id="chatbot-window"
+        data-track-location="chatbot"
         role="dialog"
         aria-label="Chat with InstaKey Pro"
         aria-hidden={!open}

@@ -10,8 +10,10 @@ import { SITE } from "@/lib/constants";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
+import { GA_ID, CONSENT_DEFAULT_SCRIPT } from "@/lib/analytics";
+import { AnalyticsEvents } from "@/components/analytics/analytics-events";
+import { ConsentBanner } from "@/components/analytics/consent-banner";
 
-const GA_ID = "G-L25QNKD029";
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TBN4JCVV";
 
 const inter = Inter({
@@ -89,6 +91,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <head>
+        {/* Consent Mode v2 defaults: must run before GTM and gtag.js */}
+        <script
+          id="consent-default"
+          dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }}
+        />
         <LocalBusinessSchema />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
       </head>
@@ -117,6 +124,8 @@ export default function RootLayout({
         <Footer />
         <StickyCallButton />
         <Chatbot />
+        <ConsentBanner />
+        <AnalyticsEvents />
         <Analytics />
         <SpeedInsights />
         {GA_ID && (
@@ -126,9 +135,7 @@ export default function RootLayout({
               strategy="afterInteractive"
             />
             <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
+              {`gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
             </Script>
           </>
