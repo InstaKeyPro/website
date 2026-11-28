@@ -14,7 +14,8 @@ import { GA_ID, CONSENT_DEFAULT_SCRIPT } from "@/lib/analytics";
 import { AnalyticsEvents } from "@/components/analytics/analytics-events";
 import { ConsentBanner } from "@/components/analytics/consent-banner";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TBN4JCVV";
+// Owned by instakeypro.com@gmail.com (account "InstKey website Tag Manager").
+const GTM_ID = "GTM-WZC7QS3Z";
 
 const inter = Inter({
   subsets: ["latin"],
