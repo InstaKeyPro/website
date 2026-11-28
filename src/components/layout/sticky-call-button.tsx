@@ -17,6 +17,7 @@ export function StickyCallButton() {
   return (
     <a
       href={SITE.phoneTel}
+      data-track-location="sticky_call_button"
       className={cn(
         "fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-hover text-white font-bold px-5 py-3.5 rounded-full shadow-cta transition-all duration-300 lg:hidden",
         visible

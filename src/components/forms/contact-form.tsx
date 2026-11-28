@@ -10,6 +10,7 @@ import {
 import { submitContact, type ContactActionResult } from "@/app/actions/contact";
 import { cn } from "@/lib/utils";
 import { SITE, SERVICE_NAMES } from "@/lib/constants";
+import { trackEvent, trackLead } from "@/lib/analytics";
 
 interface ContactFormProps {
   isCompact?: boolean;
@@ -20,6 +21,14 @@ export function ContactForm({ isCompact = false }: ContactFormProps) {
   const placeDataRef = useRef<{ lat?: number; lng?: number; place_id?: string }>({});
   const [isPending, startTransition] = useTransition();
   const [result, setResult] = useState<ContactActionResult | null>(null);
+  const startedRef = useRef(false);
+  const formLocation = isCompact ? "compact_form" : "full_form";
+
+  function handleFirstInteraction() {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    trackEvent("lead_form_start", { form_location: formLocation });
+  }
 
   function handlePlaceSelect(p: PlaceResult) {
     placeDataRef.current = { lat: p.lat, lng: p.lng, place_id: p.place_id };
@@ -32,12 +41,28 @@ export function ContactForm({ isCompact = false }: ContactFormProps) {
     if (pd.lat != null) formData.set("lat", String(pd.lat));
     if (pd.lng != null) formData.set("lng", String(pd.lng));
     if (pd.place_id) formData.set("place_id", pd.place_id);
+    const serviceType = (formData.get("service_type") as string) || undefined;
+    const hasEmail = !!formData.get("email");
+    const addressVerified = !!pd.place_id;
     startTransition(async () => {
       const res = await submitContact(formData);
       setResult(res);
       if (res.success) {
+        trackLead({
+          lead_source: "web_form",
+          service_type: serviceType,
+          has_email: hasEmail,
+          address_verified: addressVerified,
+          form_location: formLocation,
+        });
+        startedRef.current = false;
         formRef.current?.reset();
         placeDataRef.current = {};
+      } else {
+        trackEvent("lead_form_error", {
+          form_location: formLocation,
+          error_type: res.errors ? "validation" : "submit_failed",
+        });
       }
     });
   }
@@ -63,7 +88,13 @@ export function ContactForm({ isCompact = false }: ContactFormProps) {
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate>
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      onFocusCapture={handleFirstInteraction}
+      noValidate
+      data-track-location={formLocation}
+    >
       <div
         className={cn(
           "grid gap-4",
