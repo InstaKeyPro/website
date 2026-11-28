@@ -11,7 +11,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 
-const GA_ID = "G-QDHFQB9FQW";
+const GA_ID = "G-L25QNKD029";
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TBN4JCVV";
 
 const inter = Inter({
