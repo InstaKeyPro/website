@@ -77,7 +77,7 @@ export function trackEvent(
 
 /**
  * Lead events. `generate_lead` fires for every successful request;
- * `qualified_lead` only when the address was verified via Google Places
+ * `qualify_lead` only when the address was verified via Google Places
  * (the same rule the backend uses for `address_verified`).
  */
 export function trackLead(opts: {
@@ -97,7 +97,7 @@ export function trackLead(opts: {
   };
   trackEvent("generate_lead", base);
   if (lead_type === "quote") trackEvent("quote_request", base);
-  if (opts.address_verified) trackEvent("qualified_lead", base);
+  if (opts.address_verified) trackEvent("qualify_lead", base);
 }
 
 // ─── Consent ──────────────────────────────────────────────────────────────────
