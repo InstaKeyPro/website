@@ -56,6 +56,7 @@ export function pageContext(pathname?: string) {
   )
     page_type = "service";
   else if (parts[0] === "contact") page_type = "contact";
+  else if (parts[0] === "connect") page_type = "connect";
 
   return { page_type, ...(service_area ? { service_area } : {}) };
 }

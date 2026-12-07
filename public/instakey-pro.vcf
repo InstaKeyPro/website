@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;InstaKey Pro;;;
+FN:InstaKey Pro
+ORG:InstaKey Pro
+TITLE:Mobile Locksmith
+TEL;TYPE=WORK,VOICE,pref:+19546622972
+URL;TYPE=WORK:https://instakeypro.com
+X-ABShowAs:COMPANY
+END:VCARD

@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
-import { StickyCallButton } from "@/components/layout/sticky-call-button";
-import { Chatbot } from "@/components/chatbot/chatbot";
 import { LocalBusinessSchema } from "@/components/seo/json-ld";
 import { SITE } from "@/lib/constants";
 import { Analytics } from "@vercel/analytics/next";
@@ -12,7 +8,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 import { GA_ID, CONSENT_DEFAULT_SCRIPT } from "@/lib/analytics";
 import { AnalyticsEvents } from "@/components/analytics/analytics-events";
-import { ConsentBanner } from "@/components/analytics/consent-banner";
 
 // Owned by instakeypro.com@gmail.com (account "InstKey website Tag Manager").
 const GTM_ID = "GTM-WZC7QS3Z";
@@ -115,17 +110,7 @@ export default function RootLayout({
             title="Google Tag Manager"
           />
         </noscript>
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <Header />
-        <main id="main-content" className="pt-[calc(40px+5rem)] lg:pt-[calc(40px+5rem)]">
-          {children}
-        </main>
-        <Footer />
-        <StickyCallButton />
-        <Chatbot />
-        <ConsentBanner />
+        {children}
         <AnalyticsEvents />
         <Analytics />
         <SpeedInsights />

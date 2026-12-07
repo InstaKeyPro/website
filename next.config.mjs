@@ -39,6 +39,18 @@ const nextConfig = {
           },
         ],
       },
+      {
+        // vCard behind the "Save contact" button on /connect
+        source: "/instakey-pro.vcf",
+        headers: [
+          { key: "Content-Type", value: "text/vcard; charset=utf-8" },
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="InstaKey-Pro.vcf"',
+          },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
     ];
   },
 
