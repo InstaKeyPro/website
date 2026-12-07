@@ -26,6 +26,9 @@ function linkLocation(el: Element): string {
  * - email_click      every mailto: link
  * - quote_cta_click  any link to /contact ("Get a Quote", "Request Service")
  * - service_area_engaged  on /service-areas/<city>: 50% scroll or 30s visible, once per page
+ * - connect_click    any element with data-track-button="<name>" (the /connect
+ *                    business card page), sent as { button: <name> }. tel:
+ *                    links there also send phone_click as above.
  */
 export function AnalyticsEvents() {
   const pathname = usePathname();
@@ -37,6 +40,8 @@ export function AnalyticsEvents() {
       const href = a.getAttribute("href") || "";
       const location = linkLocation(a);
       const link_text = (a.textContent || "").trim().slice(0, 60);
+      const button = a.getAttribute("data-track-button");
+      if (button) trackEvent("connect_click", { button, link_location: location });
 
       if (href.startsWith("tel:")) {
         trackEvent("phone_click", { link_location: location, link_text });
