@@ -58,7 +58,19 @@ export function pageContext(pathname?: string) {
   else if (parts[0] === "contact") page_type = "contact";
   else if (parts[0] === "connect") page_type = "connect";
 
-  return { page_type, ...(service_area ? { service_area } : {}) };
+  // Homepage city variant (see src/middleware.ts): the URL stays "/", so read
+  // the city from the hero instead. Lets GA4 compare personalised vs generic.
+  const local_city =
+    page_type === "home" && typeof document !== "undefined"
+      ? document.querySelector<HTMLElement>("[data-local-city]")?.dataset
+          .localCity
+      : undefined;
+
+  return {
+    page_type,
+    ...(service_area ? { service_area } : {}),
+    ...(local_city ? { local_city } : {}),
+  };
 }
 
 export function trackEvent(

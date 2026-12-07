@@ -11,11 +11,17 @@ const TRUST_POINTS = [
   "Careful entry methods",
 ];
 
-export function Hero() {
+interface HeroProps {
+  /** Visitor's listed service area, set only on the city variants of "/". */
+  city?: { name: string; slug: string };
+}
+
+export function Hero({ city }: HeroProps = {}) {
   return (
     <section
       className="relative min-h-[90vh] flex items-center bg-brand-blue overflow-hidden"
       aria-label="Hero section"
+      data-local-city={city?.slug}
     >
       {/* Background pattern */}
       <div
@@ -53,11 +59,13 @@ export function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-orange" />
               </span>
-              Open now — 24 hours, every night
+              {city
+                ? `Open now, serving ${city.name} tonight`
+                : "Open now — 24 hours, every night"}
             </div>
 
             <h1 className="speakable-headline text-white font-extrabold mb-4 leading-tight">
-              24 Hour Locksmith in Tampa Bay
+              24 Hour Locksmith in {city ? city.name : "Tampa Bay"}
               <span className="block text-brand-orange">
                 Car Lockout ${PRICING.carLockout.from} · House Lockout $
                 {PRICING.homeLockout.from}
@@ -127,9 +135,21 @@ export function Hero() {
                 </div>
 
                 <div className="mt-6 p-4 bg-brand-orange/20 border border-brand-orange/30 rounded-2xl">
-                  <p className="text-center text-sm font-medium">
-                    🔑 Serving Tampa Bay &amp; Surrounding Communities
-                  </p>
+                  {city ? (
+                    <p className="text-center text-sm font-medium">
+                      🔑 Serving {city.name} &amp; surrounding communities
+                      <Link
+                        href={`/service-areas/${city.slug}`}
+                        className="block mt-1 underline underline-offset-2 hover:text-brand-orange"
+                      >
+                        {city.name} service area details
+                      </Link>
+                    </p>
+                  ) : (
+                    <p className="text-center text-sm font-medium">
+                      🔑 Serving Tampa Bay &amp; Surrounding Communities
+                    </p>
+                  )}
                 </div>
               </div>
 
