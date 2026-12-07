@@ -8,6 +8,7 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { ServiceSchema, FAQSchema } from "@/components/seo/json-ld";
 import { LockoutPricing } from "@/components/sections/lockout-pricing";
 import { SERVICES, SITE, PRICING } from "@/lib/constants";
+import { SHARE_IMAGES } from "@/lib/share-image";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${SITE.baseUrl}/automotive` },
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     "auto locksmith open now",
   ],
   openGraph: {
-    images: [{ url: "/images/van.jpg", alt: `${SITE.name} mobile service` }],
+    images: SHARE_IMAGES,
     title: "Automotive Locksmith Tampa Bay | InstaKey Pro",
     url: `${SITE.baseUrl}/automotive`,
     description:

@@ -8,10 +8,12 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { ServiceSchema, FAQSchema } from "@/components/seo/json-ld";
 import { LockoutPricing } from "@/components/sections/lockout-pricing";
 import { SERVICES, SITE, PRICING } from "@/lib/constants";
+import { SHARE_IMAGES } from "@/lib/share-image";
 
 export const metadata: Metadata = {
   openGraph: {
-    images: [{ url: "/images/van.jpg", alt: `${SITE.name} mobile service` }], url: `${SITE.baseUrl}/residential` },
+    images: SHARE_IMAGES,
+    url: `${SITE.baseUrl}/residential` },
   alternates: { canonical: `${SITE.baseUrl}/residential` },
   title: "House Lockout Tampa from $80 | 24 Hour Home Locksmith",
   description:

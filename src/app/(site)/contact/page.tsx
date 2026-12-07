@@ -3,10 +3,12 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, Clock, Shield } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
 import { SITE } from "@/lib/constants";
+import { SHARE_IMAGES } from "@/lib/share-image";
 
 export const metadata: Metadata = {
   openGraph: {
-    images: [{ url: "/images/van.jpg", alt: `${SITE.name} mobile service` }], url: `${SITE.baseUrl}/contact` },
+    images: SHARE_IMAGES,
+    url: `${SITE.baseUrl}/contact` },
   title: "Contact InstaKey Pro Locksmith | 24/7 Emergency Service Tampa Bay",
   description:
     "Contact InstaKey Pro Locksmith for 24/7 emergency locksmith services in Tampa Bay. Call or fill out our form for fast, professional lock & key solutions.",

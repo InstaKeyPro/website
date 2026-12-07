@@ -7,10 +7,12 @@ import { Button } from "@/components/ui/button";
 import { ContactSection } from "@/components/sections/contact-section";
 import { ServiceSchema } from "@/components/seo/json-ld";
 import { SERVICES, SITE } from "@/lib/constants";
+import { SHARE_IMAGES } from "@/lib/share-image";
 
 export const metadata: Metadata = {
   openGraph: {
-    images: [{ url: "/images/van.jpg", alt: `${SITE.name} mobile service` }], url: `${SITE.baseUrl}/commercial` },
+    images: SHARE_IMAGES,
+    url: `${SITE.baseUrl}/commercial` },
   alternates: { canonical: `${SITE.baseUrl}/commercial` },
   title: "Commercial Locksmith Tampa Bay – Master Keys, Access Control & More",
   description:
