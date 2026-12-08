@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-118 -12 816 816">  <path d="M290 92C222 148 120 183 8 198V335C8 566 132 702 290 786C448 702 572 566 572 335V198C460 183 358 148 290 92Z" fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M352 262L414 150L372 140L468 4L446 112L492 120Z" fill="#fff" stroke="#fff" stroke-width="40" stroke-linejoin="round"/>
+
+  <defs>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbb72c"/><stop offset="1" stop-color="#f6892a"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#25a6df"/><stop offset="1" stop-color="#1480bf"/>
+    </linearGradient>
+    <clipPath id="in"><path d="M290 160C232 202 142 229 62 239V335C62 528 166 646 290 720C414 646 518 528 518 335V239C438 229 348 202 290 160Z"/></clipPath>
+  </defs>
+  <path fill="#11416b" d="M290 92C222 148 120 183 8 198V335C8 566 132 702 290 786C448 702 572 566 572 335V198C460 183 358 148 290 92Z"/>
+  <path fill="#fff" d="M290 128C226 179 132 210 38 222V335C38 545 152 671 290 750C428 671 542 545 542 335V222C448 210 354 179 290 128Z"/>
+  <g clip-path="url(#in)">
+    <rect x="0" y="0" width="290" height="790" fill="url(#b)"/>
+    <rect x="290" y="0" width="290" height="790" fill="url(#o)"/>
+    <path fill="#11416b" d="M290 395L40 700V790H290Z"/>
+  </g>
+  <!-- bolt -->
+  <path fill="#11416b" stroke="#fff" stroke-width="14" stroke-linejoin="round" d="M352 262L414 150L372 140L468 4L446 112L492 120Z"/>
+  <!-- key -->
+  <g transform="translate(288 348) rotate(127.6)">
+    <g fill="#fff"><rect x="60" y="-35" width="285" height="70" rx="35"/><path d="M120 -60H232V0H120Z" /></g>
+    <g fill="#11416b"><rect x="70" y="-21" width="261" height="42" rx="21"/><path d="M134 -46H160V0H134ZM178 -38H218V0H178Z"/></g>
+    <circle r="100" fill="#fff"/><circle r="84" fill="#11416b"/>
+    
+  </g>
+  <circle cx="320" cy="318" r="24" fill="#fff"/>
+</svg>

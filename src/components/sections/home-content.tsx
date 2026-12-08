@@ -8,6 +8,7 @@ import { ServiceAreasPreview } from "@/components/sections/service-areas-preview
 import { ContactSection } from "@/components/sections/contact-section";
 import { LockoutFAQSchema, SpeakableSchema } from "@/components/seo/json-ld";
 import { SITE, LOCKOUT_FAQ } from "@/lib/constants";
+import { SHARE_IMAGES } from "@/lib/share-image";
 
 /** Homepage metadata, shared by the generic page and its city variants. */
 export const homeMetadata: Metadata = {
@@ -28,6 +29,7 @@ export const homeMetadata: Metadata = {
   ],
   alternates: { canonical: SITE.baseUrl },
   openGraph: {
+    images: SHARE_IMAGES,
     title: "24 Hour Locksmith Tampa | Car Lockout $50, House Lockout $80",
     description:
       "Open 24 hours, every night. Car lockouts from $50, house lockouts from $80, no after-midnight surcharge. Call for an arrival estimate across Tampa Bay.",

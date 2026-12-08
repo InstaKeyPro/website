@@ -4,10 +4,12 @@ import { MapPin, Phone, ArrowRight } from "lucide-react";
 import { SERVICE_AREAS, SITE } from "@/lib/constants";
 import { slugify } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { SHARE_IMAGES } from "@/lib/share-image";
 
 export const metadata: Metadata = {
   openGraph: {
-    images: [{ url: "/images/van.jpg", alt: `${SITE.name} mobile service` }], url: `${SITE.baseUrl}/service-areas` },
+    images: SHARE_IMAGES,
+    url: `${SITE.baseUrl}/service-areas` },
   alternates: { canonical: `${SITE.baseUrl}/service-areas` },
   title: "Locksmith Service Areas – Tampa Bay, FL & Surrounding Cities",
   description:
