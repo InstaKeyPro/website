@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 import { ContactSection } from "@/components/sections/contact-section";
+import { SHARE_IMAGES } from "@/lib/share-image";
 
 interface PageProps {
   params: { city: string };
@@ -43,6 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `key replacement ${area.city} Florida`,
     ],
     openGraph: {
+      images: SHARE_IMAGES,
       title,
       description,
       url: `${SITE.baseUrl}/service-areas/${params.city}`,

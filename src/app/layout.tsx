@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { LocalBusinessSchema } from "@/components/seo/json-ld";
@@ -65,18 +65,23 @@ export const metadata: Metadata = {
     title: "24 Hour Locksmith Tampa | Car Lockout $50, House Lockout $80",
     description:
       "Car lockouts from $50, house lockouts from $80. Open 24 hours across Tampa Bay including after midnight, with no night or holiday surcharge.",
-    images: [{ url: "/images/van.jpg", alt: `${SITE.name} mobile service` }],
   },
   twitter: {
     card: "summary_large_image",
     title: "24 Hour Locksmith Tampa | Car Lockout $50, House Lockout $80",
     description:
       "Car lockout $50, house lockout $80. Open 24 hours across Tampa Bay, no after-midnight surcharge. Call for an arrival estimate.",
-    images: ["/images/van.jpg"],
   },
   alternates: {
     canonical: SITE.baseUrl,
   },
+};
+
+// Share images, favicons and the web app manifest come from the file
+// conventions in this folder: opengraph-image.jpg, twitter-image.jpg,
+// favicon.ico, icon.svg, apple-icon.png and manifest.ts.
+export const viewport: Viewport = {
+  themeColor: "#1f4e79",
 };
 
 export default function RootLayout({

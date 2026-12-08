@@ -43,6 +43,11 @@ export const metadata: Metadata = {
     description: "Fast, reliable, licensed & insured. Call (954) 662-2972.",
     url: "/connect",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "InstaKey Pro | 24/7 Mobile Locksmith",
+    description: "Fast, reliable, licensed & insured. Call (954) 662-2972.",
+  },
 };
 
 export const viewport: Viewport = {
