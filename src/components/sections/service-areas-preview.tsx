@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MapPin, ArrowRight } from "lucide-react";
 import { SERVICE_AREAS, SITE } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
-import { slugify } from "@/lib/utils";
+import { serviceAreaSlug } from "@/lib/geo";
 
 export function ServiceAreasPreview() {
   return (
@@ -27,8 +27,9 @@ export function ServiceAreasPreview() {
           {/* City list */}
           <div className="lg:col-span-3">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {SERVICE_AREAS.map(({ city, state }) => {
-                const slug = slugify(`${city} ${state}`);
+              {SERVICE_AREAS.map((area) => {
+                const { city, state } = area;
+                const slug = serviceAreaSlug(area);
                 return (
                   <Link
                     key={city}

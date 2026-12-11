@@ -1,4 +1,6 @@
-import { SITE, PRICING, SERVICE_AREAS, LOCKOUT_FAQ } from "@/lib/constants";
+import { SITE, PRICING, SERVICE_AREAS, LOCKOUT_FAQ, BUSINESS_PROFILES } from "@/lib/constants";
+import { serviceAreaSlug } from "@/lib/geo";
+import { getCityContent } from "@/lib/city-content";
 
 /** One <script type="application/ld+json"> — every schema below renders through this. */
 function JsonLd({ data }: { data: object }) {
@@ -28,10 +30,27 @@ const ALWAYS_OPEN = {
   closes: "23:59",
 };
 
-const AREA_SERVED = SERVICE_AREAS.map(({ city, state }) => ({
-  "@type": "City" as const,
-  name: `${city}, ${state}`,
-}));
+const AREA_SERVED = SERVICE_AREAS.map((area) => {
+  const county = getCityContent(serviceAreaSlug(area))?.county;
+  return {
+    "@type": "City" as const,
+    name: `${area.city}, ${area.state}`,
+    ...(county
+      ? {
+          containedInPlace: {
+            "@type": "AdministrativeArea" as const,
+            name: `${county}, ${area.state}`,
+          },
+        }
+      : {}),
+  };
+});
+
+/** Only real URLs: empty placeholders in BUSINESS_PROFILES are never output. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const { googleMaps, googleReview, ...profiles } = BUSINESS_PROFILES;
+const SAME_AS: string[] = Object.values(profiles).filter((url) => url.length > 0);
+const HAS_MAP: string = googleMaps;
 
 const TEL = SITE.phoneTel.replace("tel:", "");
 
@@ -76,6 +95,8 @@ export function LocalBusinessSchema() {
         currenciesAccepted: PRICING.currency,
 
         areaServed: AREA_SERVED,
+        ...(SAME_AS.length > 0 ? { sameAs: SAME_AS } : {}),
+        ...(HAS_MAP ? { hasMap: HAS_MAP } : {}),
         makesOffer: LOCKOUT_OFFERS,
         hasOfferCatalog: {
           "@type": "OfferCatalog",

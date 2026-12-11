@@ -6,8 +6,11 @@ import { findServiceAreaBySlug, serviceAreaSlug } from "@/lib/geo";
 
 /**
  * City variants of the homepage. Visitors never see this URL: the middleware
- * rewrites "/" here when their IP city is a listed service area. The pages are
- * noindex with the homepage as canonical, so search engines only index "/".
+ * rewrites "/" here when their IP city is a listed service area. They carry the
+ * homepage's metadata, including its canonical ("/"), and are left indexable on
+ * purpose: a noindex here would be served at "/" to Tampa Bay visitors and
+ * crawlers, contradicting the homepage. The canonical consolidates /local/* into
+ * "/", and /local/* is not in the sitemap.
  */
 export const dynamicParams = false;
 
@@ -15,10 +18,7 @@ export function generateStaticParams() {
   return SERVICE_AREAS.map((area) => ({ city: serviceAreaSlug(area) }));
 }
 
-export const metadata: Metadata = {
-  ...homeMetadata,
-  robots: { index: false, follow: true },
-};
+export const metadata: Metadata = homeMetadata;
 
 export default function LocalHomePage({ params }: { params: { city: string } }) {
   const area = findServiceAreaBySlug(params.city);

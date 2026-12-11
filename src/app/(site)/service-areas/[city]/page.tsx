@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MapPin, Phone, ArrowRight, Car, Home, Building2, Smartphone, CheckCircle2 } from "lucide-react";
 import { SERVICE_AREAS, SITE } from "@/lib/constants";
-import { slugify } from "@/lib/utils";
+import { findServiceAreaBySlug, serviceAreaSlug } from "@/lib/geo";
+import { getCityContent } from "@/lib/city-content";
+import { FAQSchema } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -14,16 +16,10 @@ interface PageProps {
   params: { city: string };
 }
 
-function findCity(slug: string) {
-  return SERVICE_AREAS.find(
-    (area) => slugify(`${area.city} ${area.state}`) === slug
-  );
-}
+const findCity = findServiceAreaBySlug;
 
 export async function generateStaticParams() {
-  return SERVICE_AREAS.map((area) => ({
-    city: slugify(`${area.city} ${area.state}`),
-  }));
+  return SERVICE_AREAS.map((area) => ({ city: serviceAreaSlug(area) }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -67,6 +63,7 @@ export default function CityPage({ params }: PageProps) {
   if (!area) notFound();
 
   const { city, state, zip } = area;
+  const local = getCityContent(params.city);
   const nearbyAreas = SERVICE_AREAS.filter((a) => a.city !== city).slice(0, 6);
 
   return (
@@ -219,8 +216,7 @@ export default function CityPage({ params }: PageProps) {
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
-              {city === "Brandon" && <p className="text-gray-600 mb-4">For a car lockout in Brandon, provide the vehicle year, make, model, and a safe meeting location. For a home lockout or rekey, describe the door and lock so we can discuss the work before dispatch.</p>}
-              {city === "Sun City Center" && <p className="text-gray-600 mb-4">For service in Sun City Center, include any gate or community access instructions when you call. If you need locks rekeyed after a move, tell us how many doors and locks need attention so we can discuss the visit.</p>}
+              {local?.callTips && <p className="text-gray-600 mb-4">{local.callTips}</p>}
               <h2 id={`about-${city}-heading`} className="text-brand-blue mb-4">
                 Your Trusted Locksmith in {city}, FL
               </h2>
@@ -251,8 +247,9 @@ export default function CityPage({ params }: PageProps) {
                 We also serve the communities surrounding {city}:
               </p>
               <div className="grid grid-cols-2 gap-3">
-                {nearbyAreas.map(({ city: nearCity, state: nearState }) => {
-                  const nearSlug = slugify(`${nearCity} ${nearState}`);
+                {nearbyAreas.map((nearArea) => {
+                  const { city: nearCity, state: nearState } = nearArea;
+                  const nearSlug = serviceAreaSlug(nearArea);
                   return (
                     <Link
                       key={nearCity}
@@ -276,6 +273,92 @@ export default function CityPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      {local && (
+        <>
+          {/* City-specific content (src/lib/city-content.ts) */}
+          <section className="section bg-white" aria-labelledby={`${city}-local-heading`}>
+            <div className="container max-w-4xl">
+              <h2 id={`${city}-local-heading`} className="text-brand-blue mb-4">
+                Mobile Locksmith Across {city}
+              </h2>
+              {local.intro.map((para) => (
+                <p key={para} className="text-gray-600 leading-relaxed mb-4">{para}</p>
+              ))}
+
+              <h3 className="font-bold text-brand-blue text-lg mt-8 mb-3">
+                {city} Neighborhoods We Cover
+              </h3>
+              <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-8">
+                {local.neighborhoods.map((n) => (
+                  <li key={n} className="flex items-center gap-2 text-sm text-gray-700">
+                    <MapPin className="h-3.5 w-3.5 text-brand-orange flex-shrink-0" aria-hidden="true" />
+                    {n}
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className="font-bold text-brand-blue text-lg mb-3">
+                Common Lockouts in {city}
+              </h3>
+              {local.lockoutSituations.map((para) => (
+                <p key={para} className="text-gray-600 leading-relaxed mb-4">{para}</p>
+              ))}
+
+              {local.arrivalFromBase && (
+                <p className="text-gray-700 leading-relaxed mb-4">
+                  <strong>Typical arrival time in {city}:</strong> {local.arrivalFromBase}
+                </p>
+              )}
+
+              {local.licenseAndInsurance && (
+                <p className="text-gray-700 leading-relaxed mb-4">
+                  <strong>Licensing and insurance:</strong> {local.licenseAndInsurance}
+                </p>
+              )}
+
+              {local.jobWriteUps && local.jobWriteUps.length > 0 && (
+                <div className="mt-8">
+                  <h3 className="font-bold text-brand-blue text-lg mb-4">
+                    Recent Jobs in {city}
+                  </h3>
+                  <div className="space-y-6">
+                    {local.jobWriteUps.map((job) => (
+                      <article key={job.title}>
+                        <h4 className="font-semibold text-brand-blue mb-2">{job.title}</h4>
+                        <p className="text-gray-600 leading-relaxed mb-3">{job.body}</p>
+                        <div className="grid grid-cols-2 gap-3">
+                          {job.photos.map((photo) => (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img key={photo.src} src={photo.src} alt={photo.alt} className="rounded-xl w-full h-auto" loading="lazy" />
+                          ))}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className="section bg-gray-50" aria-labelledby={`${city}-faq-heading`}>
+            <div className="container max-w-4xl">
+              <h2 id={`${city}-faq-heading`} className="text-brand-blue mb-6">
+                {city} Locksmith FAQ
+              </h2>
+              <dl className="space-y-6">
+                {local.faqs.map(({ question, answer }) => (
+                  <div key={question}>
+                    <dt className="font-semibold text-brand-blue mb-1">{question}</dt>
+                    <dd className="text-gray-600 leading-relaxed">{answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+          <FAQSchema items={local.faqs} />
+        </>
+      )}
 
       <ContactSection />
     </>

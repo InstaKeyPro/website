@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 import { SITE, SERVICE_AREAS } from "@/lib/constants";
-import { slugify } from "@/lib/utils";
+import { serviceAreaSlug } from "@/lib/geo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
@@ -42,8 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const cityPages: MetadataRoute.Sitemap = SERVICE_AREAS.map(({ city, state }) => ({
-    url: `${SITE.baseUrl}/service-areas/${slugify(`${city} ${state}`)}`,
+  const cityPages: MetadataRoute.Sitemap = SERVICE_AREAS.map((area) => ({
+    url: `${SITE.baseUrl}/service-areas/${serviceAreaSlug(area)}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
