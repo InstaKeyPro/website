@@ -18,8 +18,13 @@ export const SITE = {
 export const BUSINESS_PROFILES = {
   /** Google Business Profile share link (from the owner, Dec 2026). */
   googleBusinessProfile: "https://share.google/ETjzj51zTSaRHwqI9",
-  // TODO(owner): Google Maps link to the listing (Maps app → Share, e.g. https://maps.app.goo.gl/...). Used as hasMap.
-  googleMaps: "",
+  // TODO(owner): swap for a Google Maps link (Maps app → Share, https://maps.app.goo.gl/...) when available.
+  // The owner asked to use the share link for now. Used as hasMap.
+  googleMaps: "https://share.google/ETjzj51zTSaRHwqI9",
+  // TODO(owner): swap for the direct "Ask for reviews" link from Google Business Profile
+  // (https://g.page/r/.../review) when available; the share link opens the profile for now.
+  // Used by the footer "Review us on Google" link, which is hidden when empty.
+  googleReview: "https://share.google/ETjzj51zTSaRHwqI9",
   // TODO(owner): Yelp business page URL.
   yelp: "",
   // TODO(owner): Nextdoor business page URL.

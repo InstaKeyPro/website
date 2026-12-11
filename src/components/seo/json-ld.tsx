@@ -47,7 +47,8 @@ const AREA_SERVED = SERVICE_AREAS.map((area) => {
 });
 
 /** Only real URLs: empty placeholders in BUSINESS_PROFILES are never output. */
-const { googleMaps, ...profiles } = BUSINESS_PROFILES;
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const { googleMaps, googleReview, ...profiles } = BUSINESS_PROFILES;
 const SAME_AS: string[] = Object.values(profiles).filter((url) => url.length > 0);
 const HAS_MAP: string = googleMaps;
 

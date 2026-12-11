@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { CookieSettingsLink } from "@/components/analytics/consent-banner";
 import Image from "next/image";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import { SITE, NAV_LINKS, SERVICE_AREAS } from "@/lib/constants";
+import { Phone, Mail, MapPin, Clock, Star } from "lucide-react";
+import { SITE, NAV_LINKS, SERVICE_AREAS, BUSINESS_PROFILES } from "@/lib/constants";
 import { serviceAreaSlug } from "@/lib/geo";
 
 export function Footer() {
@@ -131,6 +131,17 @@ export function Footer() {
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 Call Now – We&apos;re 24/7
               </a>
+              {BUSINESS_PROFILES.googleReview && (
+                <a
+                  href={BUSINESS_PROFILES.googleReview}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-2 border border-white/40 hover:border-brand-orange hover:text-brand-orange text-white font-semibold px-5 py-3 rounded-lg transition-colors text-sm w-full justify-center"
+                >
+                  <Star className="h-4 w-4" aria-hidden="true" />
+                  Review Us on Google
+                </a>
+              )}
             </div>
           </div>
         </div>
