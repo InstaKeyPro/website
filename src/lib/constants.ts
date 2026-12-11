@@ -16,14 +16,15 @@ export const SITE = {
  * is output until a real URL is filled in.
  */
 export const BUSINESS_PROFILES = {
-  // TODO(owner): Google Business Profile share link (e.g. https://maps.app.goo.gl/...). Also used as hasMap.
-  googleBusinessProfile: "",
+  /** Google Business Profile share link (from the owner, Dec 2026). */
+  googleBusinessProfile: "https://share.google/ETjzj51zTSaRHwqI9",
+  // TODO(owner): Google Maps link to the listing (Maps app → Share, e.g. https://maps.app.goo.gl/...). Used as hasMap.
+  googleMaps: "",
   // TODO(owner): Yelp business page URL.
   yelp: "",
   // TODO(owner): Nextdoor business page URL.
   nextdoor: "",
-  // TODO(owner): Facebook page URL.
-  facebook: "",
+  facebook: "https://www.facebook.com/InstaKeyApp",
   // TODO(owner): BBB profile URL.
   bbb: "",
 } as const;

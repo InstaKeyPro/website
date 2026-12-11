@@ -47,8 +47,9 @@ const AREA_SERVED = SERVICE_AREAS.map((area) => {
 });
 
 /** Only real URLs: empty placeholders in BUSINESS_PROFILES are never output. */
-const SAME_AS = Object.values(BUSINESS_PROFILES).filter((url) => url.length > 0);
-const HAS_MAP = BUSINESS_PROFILES.googleBusinessProfile;
+const { googleMaps, ...profiles } = BUSINESS_PROFILES;
+const SAME_AS: string[] = Object.values(profiles).filter((url) => url.length > 0);
+const HAS_MAP: string = googleMaps;
 
 const TEL = SITE.phoneTel.replace("tel:", "");
 
