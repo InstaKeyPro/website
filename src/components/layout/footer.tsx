@@ -3,6 +3,7 @@ import { CookieSettingsLink } from "@/components/analytics/consent-banner";
 import Image from "next/image";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { SITE, NAV_LINKS, SERVICE_AREAS } from "@/lib/constants";
+import { serviceAreaSlug } from "@/lib/geo";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -75,16 +76,19 @@ export function Footer() {
           <div>
             <h3 className="font-bold text-lg mb-4 text-white">Service Areas</h3>
             <ul className="space-y-2">
-              {topCities.map(({ city, state }) => (
+              {topCities.map((area) => {
+                const { city, state } = area;
+                return (
                 <li key={city}>
                   <Link
-                    href={`/service-areas/${city.toLowerCase().replace(/\s+/g, "-").replace(/'/g, "")}`}
+                    href={`/service-areas/${serviceAreaSlug(area)}`}
                     className="text-blue-200 hover:text-brand-orange text-sm transition-colors"
                   >
                     {city}, {state}
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, Phone, ArrowRight } from "lucide-react";
 import { SERVICE_AREAS, SITE } from "@/lib/constants";
-import { slugify } from "@/lib/utils";
+import { serviceAreaSlug } from "@/lib/geo";
 import { Button } from "@/components/ui/button";
 import { SHARE_IMAGES } from "@/lib/share-image";
 
@@ -73,8 +73,9 @@ export default function ServiceAreasPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {SERVICE_AREAS.map(({ city, state, zip }) => {
-              const slug = slugify(`${city} ${state}`);
+            {SERVICE_AREAS.map((area) => {
+              const { city, state, zip } = area;
+              const slug = serviceAreaSlug(area);
               return (
                 <Link
                   key={city}

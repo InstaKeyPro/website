@@ -10,6 +10,24 @@ export const SITE = {
   hours: "24/7 – Available Around the Clock",
 } as const;
 
+/**
+ * The business's profiles on other sites. Used for schema.org `sameAs` and
+ * `hasMap` in the LocalBusiness JSON-LD. Empty strings are skipped, so nothing
+ * is output until a real URL is filled in.
+ */
+export const BUSINESS_PROFILES = {
+  // TODO(owner): Google Business Profile share link (e.g. https://maps.app.goo.gl/...). Also used as hasMap.
+  googleBusinessProfile: "",
+  // TODO(owner): Yelp business page URL.
+  yelp: "",
+  // TODO(owner): Nextdoor business page URL.
+  nextdoor: "",
+  // TODO(owner): Facebook page URL.
+  facebook: "",
+  // TODO(owner): BBB profile URL.
+  bbb: "",
+} as const;
+
 export const NAV_LINKS = [
   { label: "Automotive", href: "/automotive" },
   { label: "Residential", href: "/residential" },
@@ -176,14 +194,16 @@ export const SERVICE_NAMES = [
 export const SERVICE_AREAS = [
   { city: "Brandon", state: "FL", zip: "33511", population: "" },
   { city: "Sun City Center", state: "FL", zip: "33573", population: "" },
-  { city: "Tampa", state: "FL", zip: "33601", population: "400000" },
+  // 33601 is a PO-box-only ZIP; 33602 is downtown Tampa street delivery.
+  { city: "Tampa", state: "FL", zip: "33602", population: "400000" },
   { city: "St Petersburg", state: "FL", zip: "33701", population: "260000" },
   { city: "Clearwater", state: "FL", zip: "33755", population: "117000" },
   { city: "Lutz", state: "FL", zip: "33549", population: "22000" },
   { city: "Wesley Chapel", state: "FL", zip: "33543", population: "65000" },
   { city: "Land O Lakes", state: "FL", zip: "34638", population: "35000" },
   { city: "Zephyrhills", state: "FL", zip: "33540", population: "16000" },
-  { city: "Sarasota", state: "FL", zip: "34230", population: "56000" },
+  // 34230 is a PO-box-only ZIP; 34236 is downtown Sarasota street delivery.
+  { city: "Sarasota", state: "FL", zip: "34236", population: "56000" },
   { city: "Bradenton", state: "FL", zip: "34201", population: "57000" },
   { city: "Lakeland", state: "FL", zip: "33801", population: "115000" },
   { city: "Dunedin", state: "FL", zip: "34698", population: "37000" },
@@ -192,6 +212,8 @@ export const SERVICE_AREAS = [
   { city: "Temple Terrace", state: "FL", zip: "33617", population: "26000" },
   { city: "Citrus Park", state: "FL", zip: "33625", population: "25000" },
   { city: "Town N Country", state: "FL", zip: "33615", population: "83000" },
+  // TODO(owner): 33550 is a PO-box-only ZIP (Mango post office). Street addresses
+  // in Mango use another ZIP; confirm which one you want shown before changing it.
   { city: "Mango", state: "FL", zip: "33550", population: "10000" },
   { city: "Progress Village", state: "FL", zip: "33619", population: "12000" },
   { city: "Gulf City", state: "FL", zip: "33570", population: "8000" },
