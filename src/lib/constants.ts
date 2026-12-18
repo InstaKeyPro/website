@@ -21,10 +21,14 @@ export const BUSINESS_PROFILES = {
   // TODO(owner): swap for a Google Maps link (Maps app → Share, https://maps.app.goo.gl/...) when available.
   // The owner asked to use the share link for now. Used as hasMap.
   googleMaps: "https://share.google/ETjzj51zTSaRHwqI9",
-  // TODO(owner): swap for the direct "Ask for reviews" link from Google Business Profile
-  // (https://g.page/r/.../review) when available; the share link opens the profile for now.
-  // Used by the footer "Review us on Google" link, which is hidden when empty.
-  googleReview: "https://share.google/ETjzj51zTSaRHwqI9",
+  /**
+   * Direct "write a review" link from the owner (Dec 2026): opens the review
+   * box on the Google Business Profile. Used by the footer "Review Us on Google"
+   * button (hidden when empty) and the /connect "Leave a review" button.
+   * Not output in JSON-LD.
+   */
+  googleReview:
+    "https://search.google.com/local/writereview?placeid=ChIJ_Rs7lxrb9UsR14cBcAi1ZHk",
   // TODO(owner): Yelp business page URL.
   yelp: "",
   // TODO(owner): Nextdoor business page URL.
