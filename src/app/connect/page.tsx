@@ -11,6 +11,7 @@ import {
   Star,
   UserPlus,
 } from "lucide-react";
+import { BUSINESS_PROFILES } from "@/lib/constants";
 
 /**
  * /connect — landing page for the QR code printed on business cards.
@@ -25,7 +26,6 @@ import {
 
 const PHONE_DISPLAY = "(954) 662-2972";
 const PHONE_E164 = "+19546622972";
-const REVIEW_URL = "https://g.page/r/CdeHAXAItWR5EAE/review";
 const WEBSITE_URL = "https://instakeypro.com";
 
 export const metadata: Metadata = {
@@ -115,7 +115,7 @@ export default function ConnectPage() {
             Save contact
           </a>
           <a
-            href={REVIEW_URL}
+            href={BUSINESS_PROFILES.googleReview}
             target="_blank"
             rel="noopener"
             data-track-button="review"
